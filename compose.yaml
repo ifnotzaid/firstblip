@@ -22,7 +22,8 @@ services:
       db: { condition: service_healthy }
     environment:
       DATABASE_URL: postgresql://radar:radar@db:5432/radar
-    volumes: ["./config:/app/config:ro", "./site:/app/site", "./private:/app/private"]
+    env_file: [{ path: .env, required: false }] # GEMINI_API_KEY, optional
+    volumes: ["./config:/app/config:ro", "./site:/app/site", "./private:/app/private", "./eval:/app/eval:ro"]
 
 volumes:
   db:

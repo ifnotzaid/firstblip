@@ -21,6 +21,20 @@ every day. To stop it: `docker compose stop`.
 For a list ranked for one person, copy `config/profile.example.json` to `private/profile.json` and edit it.
 The result is written to `private/matches.md`. The `private` folder is not in git.
 
+### Optional: the AI extractor
+
+Copy `.env.example` to `.env` and add a Gemini API key. Each run then reads up to 150 new postings with Gemini and
+saves the answers next to the rules' answers. Only the public posting text is sent. Use a key from a project without
+billing to stay on the free tier, where Google may use the text to improve its products.
+
+- Posting text is untrusted, so the model can only fill fixed fields.
+- An answer for years, level, work mode, permit or hiring counts only if its quote is really in the posting. Skills and
+  languages must come from a fixed list, but have no quote check.
+- When the free limit is reached, the step stops and continues at the next run.
+
+`uv run job-radar evaluate` scores the rules. Add `--ai` to score Gemini (with `GEMINI_API_KEY` set). The AI has not been
+scored yet.
+
 For development:
 
 ```
@@ -56,8 +70,8 @@ uv run job-radar run
   it is a common choice for this kind of work. SQLite would also work at this size.
 - **A loop in a container, not Airflow.** There is one job per day. The loop checks the last good run in the database,
   so a laptop that was off catches up.
-- **Rules first, not a language model.** Rules are free and easy to test. The output has a strict schema, so a model
-  can be added and compared with the same labels.
+- **Rules first, then a language model.** Rules are free and easy to test, so the page uses them. Gemini fills the same
+  strict schema in the background, and will replace the rules only if it scores better on checked labels.
 - **A static page.** The data changes once a day, so there is no server to run or attack.
 
 ## Accuracy

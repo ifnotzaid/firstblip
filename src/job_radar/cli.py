@@ -7,9 +7,11 @@ import sys
 import time
 from pathlib import Path
 
-from . import db, evaluate, extract, match, page, pipeline
+import httpx
 
-COMMANDS = ["run", "collect", "extract", "page", "match", "schedule", "evaluate"]
+from . import ai, db, evaluate, extract, match, page, pipeline
+
+COMMANDS = ["run", "collect", "extract", "page", "match", "ai", "schedule", "evaluate"]
 
 
 def do_steps(steps: list[str], args: argparse.Namespace) -> bool:
@@ -31,6 +33,12 @@ def do_steps(steps: list[str], args: argparse.Namespace) -> bool:
                 print("Matches:", match.write_report(conn, args.profile, args.profile.with_name("matches.md")))
             else:
                 print("No private profile, so no matches were written.")
+        if "ai" in steps:
+            if ai.has_key():
+                with httpx.Client() as client:
+                    print("AI:", ai.extract_new(conn, client, args.ai_limit))
+            else:
+                print("No GEMINI_API_KEY, so the AI step was skipped.")
     return True
 
 
@@ -64,10 +72,12 @@ def main() -> None:
     parser.add_argument("--boards", type=Path, default=Path("config/boards.json"))
     parser.add_argument("--profile", type=Path, default=Path(os.environ.get("JOB_RADAR_PROFILE", "private/profile.json")))
     parser.add_argument("--site", type=Path, default=Path("site"))
+    parser.add_argument("--ai-limit", type=int, default=150, help="postings the AI may read in one run")
+    parser.add_argument("--ai", action="store_true", help="evaluate the AI instead of the rules")
     args = parser.parse_args()
-    everything = ["collect", "extract", "page", "match"]
+    everything = ["collect", "extract", "page", "match", "ai"]
     if args.command == "evaluate":
-        print(evaluate.evaluate(Path("eval")))
+        print(evaluate.evaluate(Path("eval"), args.ai))
     elif args.command == "schedule":
         keep_running(everything, args)
     elif not do_steps(everything if args.command == "run" else [args.command], args):
