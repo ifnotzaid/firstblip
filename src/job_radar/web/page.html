@@ -28,12 +28,16 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 section{border-top:4px solid var(--ink);padding:18px 0 clamp(40px,6vw,80px);margin-top:28px}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;border:0;padding:0}
+.pick{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;border:0;padding:0}
 .pick legend{float:left;padding:0;margin:11px 8px 0 0;font-weight:600}
 .pick label{position:relative;display:inline-flex}
 .pick input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 .pick span{padding:10px 14px;border:1.5px solid var(--ink);line-height:1.4}
 .pick input:checked+span{background:var(--ink);color:var(--bg)}
+/* The pill inverts whatever is under it, so names stay readable while it glides. */
+.pill{position:absolute;left:0;top:0;background:#fff;mix-blend-mode:difference;pointer-events:none;transition:transform .32s cubic-bezier(.3,.8,.3,1),width .32s cubic-bezier(.3,.8,.3,1)}
+.glide span{transition:border-color .32s}
+.glide input:checked+span{background:none;color:inherit;border-color:transparent}
 .pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .row{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:8px 28px;border-top:1px solid var(--line);padding:16px 0}
 .row:first-child{border-top:4px solid var(--ink)}
@@ -45,12 +49,17 @@ section{border-top:4px solid var(--ink);padding:18px 0 clamp(40px,6vw,80px);marg
 .early .cells i{background:var(--red);width:26px;height:26px}
 .mid .cells i{background:var(--mid)}
 .unknown .cells i{background:none;border:2px solid var(--unk)}
+.cells{overflow:clip;overflow-clip-margin:5px}
+.cells i{transition:opacity .18s,transform .18s}
+.cells .off{opacity:0;transform:scale(.2)}
+.num{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cells i:hover{outline:3px solid var(--red);outline-offset:1px}
 #tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;max-width:280px;font-size:14px;line-height:1.35}
 #tip b{display:block}
 .bars{list-style:none;margin:20px 0 0;padding:0;columns:2;column-gap:48px}
 .bars li{break-inside:avoid;display:grid;grid-template-columns:132px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:5px 0}
-.bars i{display:block;height:14px;background:var(--ink);min-width:2px}
+.bars i{transition:width .5s cubic-bezier(.3,.8,.3,1);display:block;height:14px;background:var(--ink);min-width:2px}
 .bars span:last-child{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
 .tools{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin:8px 0 20px}
@@ -76,9 +85,10 @@ dt{font-weight:700}dd{margin:0;max-width:62ch}
 .cells i{width:12px;height:12px}.early .cells i{width:22px;height:22px}
 .jobs li{grid-template-columns:minmax(0,1fr)}.jobs time{text-align:left}
 .bars li{grid-template-columns:108px minmax(0,1fr) 78px}
-.pick legend{float:none;margin:0 0 6px}
+.pick legend{width:100%;margin:0}
 }
-@media(forced-colors:active){.cells i,.bars i,.hist i{forced-color-adjust:none}}
+.calm *{transition:none!important}
+@media(forced-colors:active){.pill{display:none}.glide input:checked+span{background:Highlight;color:HighlightText;forced-color-adjust:none}.cells i,.bars i,.hist i{forced-color-adjust:none}}
 </style>
 </head>
 <body>
@@ -167,18 +177,120 @@ jobs.forEach(j => j.find = plain([j.title, j.company, j.place, ...j.skills].join
 
 const here = () => jobs.filter(j => !picked("place") || j.geo === picked("place"));
 
-function drawField() {
-  $("field").innerHTML = LEVELS.map(([key, label]) => {
-    const list = here().filter(j => j.level === key);
-    return `<div class="row ${key}"><div><span class="num">${list.length}</span><b>${label}</b></div>
-      <div class="cells" aria-hidden="true">${list.map(j => `<i data-tip="${esc(j.title)}" data-sub="${esc(j.company)}"></i>`).join("")}</div></div>`;
-  }).join("");
+// No motion for people who turned it off on their device. Adding #motion to the address shows it anyway.
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches && location.hash !== "#motion";
+document.documentElement.classList.toggle("calm", calm);
+const COUNT_TIME = 650;
+
+// Run something when an element is first on screen, and at once after that.
+const waiting = new Map(), seen = new Set();
+const watcher = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && reveal(e.target)));
+function reveal(el) {
+  watcher.unobserve(el);
+  seen.add(el);
+  waiting.get(el)?.();
+  waiting.delete(el);
+}
+function whenSeen(el, run) {
+  if (seen.has(el)) return run();
+  waiting.set(el, run);
+  watcher.observe(el);
 }
 
-function bars(id, rows, max, unit) {
-  $(id).innerHTML = rows.map(([name, n]) =>
-    `<li><span>${esc(name)}</span><span><i style="width:${100 * n / max}%"></i></span><span>${unit(n)}</span></li>`).join("") || "<li>No data for this choice.</li>";
+$("field").innerHTML = LEVELS.map(([key, label]) => `<div class="row ${key}">
+  <div><span class="num" aria-hidden="true">0</span><b><span class="sr"></span>${label}</b></div>
+  <div class="cells" aria-hidden="true"></div></div>`).join("");
+const rows = LEVELS.map(([key], i) => {
+  const el = $("field").children[i];
+  return { key, el, num: el.querySelector(".num"), cells: el.querySelector(".cells"), spoken: el.querySelector(".sr"), shown: 0 };
+});
+
+// The number and its squares always change together.
+function show(row, n) {
+  for (let i = Math.min(row.shown, n); i < Math.max(row.shown, n); i++) row.cells.children[i].classList.toggle("off", i >= n);
+  row.num.textContent = row.shown = n;
 }
+
+function countTo(row, list) {
+  cancelAnimationFrame(row.frame);
+  const from = row.shown, to = list.length, oldHeight = row.cells.offsetHeight;
+  row.cells.style.height = "";
+  row.cells.innerHTML = list.map((j, i) =>
+    `<i${i < from ? "" : ' class="off"'} data-tip="${esc(j.title)}" data-sub="${esc(j.company)}"></i>`).join("");
+  const newHeight = row.cells.offsetHeight;
+  row.spoken.textContent = `${to} jobs. `;
+  row.num.style.minWidth = `${String(to).length}ch`;
+  if (from > to) row.cells.insertAdjacentHTML("beforeend", "<i></i>".repeat(from - to));  // squares that will leave
+  const finish = () => {
+    cancelAnimationFrame(row.frame);
+    show(row, to);
+    while (row.cells.children.length > to) row.cells.lastChild.remove();
+    row.cells.style.height = "";
+  };
+  row.finish = finish;
+  const grow = seen.has(row.el);  // the first time, the full height is reserved so nothing below jumps
+  if (grow) row.cells.style.height = `${oldHeight}px`;
+  whenSeen(row.el, () => {
+    if (calm) return finish();
+    let start;
+    const step = now => {
+      start ??= now;
+      const time = Math.min(1, (now - start) / COUNT_TIME), done = 1 - (1 - time) ** 3;
+      if (time === 1) return finish();
+      show(row, Math.round(from + (to - from) * done));
+      if (grow) row.cells.style.height = `${oldHeight + (newHeight - oldHeight) * done}px`;
+      row.frame = requestAnimationFrame(step);
+    };
+    row.frame = requestAnimationFrame(step);
+  });
+}
+
+function drawField() {
+  $("tip").hidden = true;
+  const list = here();
+  rows.forEach(row => countTo(row, list.filter(j => j.level === row.key)));
+}
+
+function bars(id, data, max, unit) {
+  const box = $(id);
+  const old = new Map([...box.querySelectorAll("li[data-name]")].map(li => [li.dataset.name, li.querySelector("i").style.width]));
+  box.innerHTML = data.map(([name, n]) =>
+    `<li data-name="${esc(name)}"><span>${esc(name)}</span><span><i style="width:${old.get(name) || 0}"></i></span><span>${unit(n)}</span></li>`).join("") || "<li>No data for this choice.</li>";
+  whenSeen(box, () => {
+    box.offsetWidth;  // makes the browser start from the old widths
+    box.querySelectorAll("i").forEach((bar, i) => bar.style.width = `${100 * data[i][1] / max}%`);
+  });
+}
+
+// One pill per group of tabs. It moves to the chosen tab, also when the tabs wrap on a phone.
+document.querySelectorAll(".pick").forEach(group => {
+  const pill = document.createElement("div");
+  pill.className = "pill";
+  group.append(pill);
+  group.classList.add("glide");
+  const move = () => {
+    const tab = group.querySelector("input:checked").parentElement;
+    pill.style.width = `${tab.offsetWidth}px`;
+    pill.style.height = `${tab.offsetHeight}px`;
+    pill.style.transform = `translate(${tab.offsetLeft}px,${tab.offsetTop}px)`;
+  };
+  move();
+  group.addEventListener("change", move);
+  const resized = new ResizeObserver(() => {
+    pill.style.transition = "none";
+    move();
+    pill.offsetWidth;
+    pill.style.transition = "";
+  });
+  resized.observe(group);
+  group.querySelectorAll("label").forEach(tab => resized.observe(tab));
+});
+
+const fadeJobs = () => calm || $("jobs").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: "ease-out" });
+addEventListener("beforeprint", () => {
+  [...waiting.keys()].forEach(reveal);
+  rows.forEach(row => row.finish());
+});
 
 function count(pairs) {
   const sets = new Map();
@@ -213,9 +325,9 @@ function drawJobs() {
 }
 
 function drawAll() { drawField(); drawSkills(); drawHiring(); drawJobs(); }
-$("place").addEventListener("change", () => { limit = 20; drawAll(); });
+$("place").addEventListener("change", () => { limit = 20; drawAll(); fadeJobs(); });
 $("who").addEventListener("change", drawSkills);
-$("level").addEventListener("change", () => { limit = 20; drawJobs(); });
+$("level").addEventListener("change", () => { limit = 20; drawJobs(); fadeJobs(); });
 $("q").addEventListener("input", () => { limit = 20; drawJobs(); });
 $("more").addEventListener("click", () => {
   const next = limit;
