@@ -1,0 +1,8 @@
+{
+  "skills": ["Python", "SQL", "Git"],
+  "languages": {"English": "C1", "Turkish": "B1"},
+  "max_years": 1,
+  "stretch_years": 3,
+  "needs_work_permit": true,
+  "notes_file": ""
+}

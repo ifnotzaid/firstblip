@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Junior tech jobs in Türkiye</title>
+<meta name="description" content="Every open software, data and AI job we can read that is open to people in Türkiye, sorted by the experience it asks for.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23e4002b' d='M0 0h8v8H0z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(archivo-latin-ext.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Archivo;src:url(archivo-latin.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f4f4f4);--soft:light-dark(#595959,#a8a8a8);--line:light-dark(#d0d0d0,#3a3a3a);--red:light-dark(#e4002b,#ff3b52);--mid:light-dark(#000,#f4f4f4);--unk:light-dark(#8a8a8a,#8a8a8a);--sen:light-dark(#d0d0d0,#3f3f3f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{max-width:1320px;margin:auto;padding:0 max(4vw,16px)}
+header{border-top:14px solid var(--red)}
+.top{display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-weight:600}
+h1,h2,.num{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(32px,5.2vw,64px);max-width:22ch;margin:clamp(28px,5vw,64px) 0 16px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,38px);margin:0 0 8px}
+p{margin:0 0 12px;max-width:66ch}
+.soft{color:var(--soft)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section{border-top:4px solid var(--ink);padding:18px 0 clamp(40px,6vw,80px);margin-top:28px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;border:0;padding:0}
+.pick legend{float:left;padding:0;margin:11px 8px 0 0;font-weight:600}
+.pick label{position:relative;display:inline-flex}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.pick span{padding:10px 14px;border:1.5px solid var(--ink);line-height:1.4}
+.pick input:checked+span{background:var(--ink);color:var(--bg)}
+.pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:8px 28px;border-top:1px solid var(--line);padding:16px 0}
+.row:first-child{border-top:4px solid var(--ink)}
+.num{font-size:clamp(48px,7vw,92px);display:block;font-variant-numeric:tabular-nums;line-height:.9}
+.early .num{color:var(--red)}
+.row b{display:block;margin-top:6px;line-height:1.25}
+.cells{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start}
+.cells i{width:15px;height:15px;background:var(--sen)}
+.early .cells i{background:var(--red);width:26px;height:26px}
+.mid .cells i{background:var(--mid)}
+.unknown .cells i{background:none;border:2px solid var(--unk)}
+.cells i:hover{outline:3px solid var(--red);outline-offset:1px}
+#tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;max-width:280px;font-size:14px;line-height:1.35}
+#tip b{display:block}
+.bars{list-style:none;margin:20px 0 0;padding:0;columns:2;column-gap:48px}
+.bars li{break-inside:avoid;display:grid;grid-template-columns:132px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:5px 0}
+.bars i{display:block;height:14px;background:var(--ink);min-width:2px}
+.bars span:last-child{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin:8px 0 20px}
+.tools .pick{margin-top:8px}
+input[type=search]{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink)}
+.find{flex:1 1 240px;font-weight:600}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) 120px;gap:4px 28px;border-top:1px solid var(--line);padding:14px 0}
+.jobs a{font-weight:700;font-size:18px;line-height:1.25}
+.jobs small{display:block;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.jobs time{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.old{color:var(--red)}
+button{font:inherit;font-weight:700;padding:12px 20px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:12px}
+button:hover{background:var(--red);color:light-dark(#fff,#000)}
+.hist{display:flex;align-items:flex-end;gap:2px;height:180px;border-bottom:2px solid var(--ink);margin-top:20px}
+.hist i{flex:1 1 0;max-width:24px;background:var(--ink)}
+dl{margin:0;display:grid;gap:14px}
+dt{font-weight:700}dd{margin:0;max-width:62ch}
+[hidden]{display:none!important}
+@media(max-width:760px){
+.row{grid-template-columns:minmax(0,1fr)}.row>div:first-child{display:flex;gap:14px;align-items:flex-end}.row b{margin:0;max-width:16ch}
+.bars{columns:1}.two{grid-template-columns:minmax(0,1fr)}
+.cells i{width:12px;height:12px}.early .cells i{width:22px;height:22px}
+.jobs li{grid-template-columns:minmax(0,1fr)}.jobs time{text-align:left}
+.bars li{grid-template-columns:108px minmax(0,1fr) 78px}
+.pick legend{float:none;margin:0 0 6px}
+}
+@media(forced-colors:active){.cells i,.bars i,.hist i{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top"><span>Job radar Türkiye</span><span>{{ updated }}</span></div>
+  <h1>Only {{ levels.early }} of {{ jobs|length }} open tech jobs say they take beginners</h1>
+  <p>Software, data and AI jobs in Türkiye, plus remote jobs that may accept people living here. Each square is one job, sorted by the experience it asks for.</p>
+  <fieldset class="pick" id="place"><legend>Show</legend>
+    <label><input type="radio" name="place" value="" checked><span>All places</span></label>
+    <label><input type="radio" name="place" value="in_turkiye"><span>In Türkiye</span></label>
+    <label><input type="radio" name="place" value="remote_open"><span>Remote, open to Türkiye</span></label>
+    <label><input type="radio" name="place" value="remote_unclear"><span>Remote, not clear</span></label>
+  </fieldset>
+</header>
+<main class="band">
+  <div id="field" style="margin-top:28px"></div>
+  <noscript><p>The charts and the job list need JavaScript.</p></noscript>
+
+  <section>
+    <h2>What these jobs ask for</h2>
+    <p class="soft" id="skillnote"></p>
+    <fieldset class="pick" id="who"><legend>Count</legend>
+      <label><input type="radio" name="who" value="" checked><span>Not senior</span></label>
+      <label><input type="radio" name="who" value="early"><span>Beginner only</span></label>
+      <label><input type="radio" name="who" value="all"><span>All levels</span></label>
+    </fieldset>
+    <ol class="bars" id="skills"></ol>
+  </section>
+
+  <section>
+    <h2>Who is hiring</h2>
+    <p class="soft">Companies with the most open jobs that are not senior.</p>
+    <ol class="bars" id="hiring"></ol>
+  </section>
+
+  <section>
+    <h2>Find a job</h2>
+    <div class="tools">
+      <label class="find" for="q">Title, company, skill or city<input type="search" id="q" autocomplete="off"></label>
+      <fieldset class="pick" id="level">
+        <label><input type="radio" name="level" value="early" checked><span>Beginner</span></label>
+        <label><input type="radio" name="level" value="unknown"><span>Not stated</span></label>
+        <label><input type="radio" name="level" value="mid"><span>Some experience</span></label>
+        <label><input type="radio" name="level" value=""><span>All</span></label>
+      </fieldset>
+    </div>
+    <p class="soft" id="found" role="status"></p>
+    <ul class="jobs" id="jobs"></ul>
+    <button id="more" type="button">Show more jobs</button>
+  </section>
+
+  <section>
+    <h2>Change over time</h2>
+    {% if history %}
+    <p class="soft">Open jobs on each day we counted, from {{ history[0].day }} to {{ history[-1].day }}. The highest bar is {{ most_open }}.</p>
+    <div class="hist" role="img" aria-label="Open jobs per day, from {{ history[0].open }} to {{ history[-1].open }}">{% for row in history %}<i style="height:{{ (100 * row.open / most_open)|round(1) }}%" data-tip="{{ row.day }}: {{ row.open }} open jobs"></i>{% endfor %}</div>
+    {% else %}
+    <p>Counting started on {{ started }}. This chart appears after {{ trend_days }} days of counts, so that one odd day does not look like a trend. Days so far: {{ days }}.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>How to read this</h2>
+    <dl class="two">
+      <div><dt>This is a sample</dt><dd>{{ jobs|length }} jobs from {{ companies }} companies. We read {{ coverage.total - coverage.failed }} of {{ coverage.total }} known company job boards today{% if coverage.failed %} ({{ coverage.failed }} failed){% endif %}. LinkedIn and Kariyer.net do not allow this kind of reading, so many jobs are not here.</dd></div>
+      <div><dt>What “beginner” means</dt><dd>The posting says intern, new graduate or junior, or asks for less than two years. “Some experience” is two to four years. “Senior” is five or more, or a senior title.</dd></div>
+      <div><dt>Simple rules sort the jobs</dt><dd>Keyword rules read each posting, and they make mistakes. Their accuracy is not measured yet. Check the original posting before you decide.</dd></div>
+      <div><dt>Remote does not always mean Türkiye</dt><dd>A job counts as open when the posting names Türkiye, a region that includes it, or says worldwide. Everything we could not confirm stays under “not clear”. We do not check work permits.</dd></div>
+      <div><dt>Sources</dt><dd>Public job boards run by the employers. Some remote jobs come from {% for name, link in credits %}<a href="{{ link }}">{{ name }}</a> ({{ via[name] or 0 }}){{ " and " if not loop.last }}{% endfor %}, and their links open there.</dd></div>
+      <div><dt>Skills are counted once per company</dt><dd>One employer with many openings would otherwise decide the whole chart.</dd></div>
+    </dl>
+  </section>
+</main>
+<div id="tip" hidden></div>
+<script type="application/json" id="data">{{ jobs|tojson }}</script>
+<script>
+{
+const jobs = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const plain = s => s.replace(/[İı]/g, "i").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const picked = name => document.querySelector(`input[name=${name}]:checked`).value;
+const LEVELS = [["early", "Beginner: intern, new graduate or junior"], ["mid", "Some experience: two to four years"], ["unknown", "Experience not stated"], ["senior", "Senior: five or more years"]];
+let limit = 20;
+jobs.forEach(j => j.find = plain([j.title, j.company, j.place, ...j.skills].join(" ")));
+
+const here = () => jobs.filter(j => !picked("place") || j.geo === picked("place"));
+
+function drawField() {
+  $("field").innerHTML = LEVELS.map(([key, label]) => {
+    const list = here().filter(j => j.level === key);
+    return `<div class="row ${key}"><div><span class="num">${list.length}</span><b>${label}</b></div>
+      <div class="cells" aria-hidden="true">${list.map(j => `<i data-tip="${esc(j.title)}" data-sub="${esc(j.company)}"></i>`).join("")}</div></div>`;
+  }).join("");
+}
+
+function bars(id, rows, max, unit) {
+  $(id).innerHTML = rows.map(([name, n]) =>
+    `<li><span>${esc(name)}</span><span><i style="width:${100 * n / max}%"></i></span><span>${unit(n)}</span></li>`).join("") || "<li>No data for this choice.</li>";
+}
+
+function count(pairs) {
+  const sets = new Map();
+  for (const [key, value] of pairs) sets.set(key, (sets.get(key) || new Set()).add(value));
+  return [...sets].map(([key, set]) => [key, set.size]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function drawSkills() {
+  const who = picked("who");
+  const list = here().filter(j => who === "all" || (who ? j.level === who : j.level !== "senior"));
+  const total = new Set(list.map(j => j.company)).size;
+  const rows = count(list.flatMap(j => j.skills.map(s => [s, j.company]))).slice(0, 20);
+  $("skillnote").textContent = `Share of the ${total} companies here that mention each skill in at least one job.`;
+  bars("skills", rows, rows.length ? rows[0][1] : 1, n => `${Math.round(100 * n / total)}% (${n})`);
+}
+
+function drawHiring() {
+  const rows = count(here().filter(j => j.level !== "senior").map((j, i) => [j.company, i])).slice(0, 16);
+  bars("hiring", rows, rows.length ? rows[0][1] : 1, n => n === 1 ? "1 job" : `${n} jobs`);
+}
+
+function drawJobs() {
+  const words = plain($("q").value).split(/\s+/).filter(Boolean), level = picked("level");
+  const list = here().filter(j => (!level || j.level === level) && words.every(w => j.find.includes(w)));
+  const old = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
+  $("found").textContent = list.length === 1 ? "1 job" : `${list.length} jobs, newest first`;
+  $("jobs").innerHTML = list.slice(0, limit).map(j => `<li>
+    <div><a href="${esc(j.url)}" rel="noopener">${esc(j.title)}</a><small>${esc(j.company)}${j.via ? `, listed on ${esc(j.via)}` : ""}</small></div>
+    <div>${esc(j.place || "Place not given")}${j.geo === "remote_unclear" ? "<small>Not clear if Türkiye is allowed</small>" : j.geo_proof.startsWith("Location:") ? "" : `<small>“${esc(j.geo_proof)}”</small>`}${j.proof ? `<small>${esc(j.proof)}</small>` : ""}</div>
+    <time>${j.posted ? esc(j.posted) : "No date"}${j.posted && j.posted < old ? '<small class="old">Over a year old</small>' : ""}</time></li>`).join("");
+  $("more").hidden = list.length <= limit;
+}
+
+function drawAll() { drawField(); drawSkills(); drawHiring(); drawJobs(); }
+$("place").addEventListener("change", () => { limit = 20; drawAll(); });
+$("who").addEventListener("change", drawSkills);
+$("level").addEventListener("change", () => { limit = 20; drawJobs(); });
+$("q").addEventListener("input", () => { limit = 20; drawJobs(); });
+$("more").addEventListener("click", () => {
+  const next = limit;
+  limit += 40;
+  drawJobs();
+  $("jobs").children[next]?.querySelector("a").focus();
+});
+document.addEventListener("pointerover", e => {
+  const cell = e.target.closest?.("[data-tip]"), tip = $("tip");
+  tip.hidden = !cell;
+  if (!cell) return;
+  tip.innerHTML = `<b>${esc(cell.dataset.tip)}</b>${esc(cell.dataset.sub || "")}`;
+  const box = cell.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(box.left, innerWidth - tip.offsetWidth - 8)) + "px";
+  tip.style.top = (box.top > tip.offsetHeight + 12 ? box.top - tip.offsetHeight - 8 : box.bottom + 8) + "px";
+});
+drawAll();
+}
+</script>
+</body>
+</html>

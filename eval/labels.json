@@ -1,0 +1,547 @@
+{
+ "status": "draft",
+ "note": "Labels drafted by reading each posting. They still need a second check by the project owner.",
+ "jobs": [
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/talent-journey/jobs/junior-frontend-developer-future-position",
+   "company": "Talent Journey",
+   "title": "Junior Frontend Developer - Future Position",
+   "url": "https://himalayas.app/companies/talent-journey/jobs/junior-frontend-developer-future-position?utm_source=api",
+   "labels": {
+    "years_min": null,
+    "level": "early",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/canonical/jobs/web-frontend-engineer-js-css-react-flutter",
+   "company": "Canonical",
+   "title": "Web Frontend Engineer - JS, CSS, React, Flutter",
+   "url": "https://himalayas.app/companies/canonical/jobs/web-frontend-engineer-js-css-react-flutter?utm_source=api",
+   "labels": {
+    "years_min": null,
+    "level": "early",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/apparatus-ai/jobs/associate-data-scientist",
+   "company": "Apparatus.ai",
+   "title": "Associate Data Scientist",
+   "url": "https://himalayas.app/companies/apparatus-ai/jobs/associate-data-scientist?utm_source=api",
+   "labels": {
+    "years_min": 0,
+    "level": "early",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "ashby",
+   "slug": "voodoo",
+   "external_id": "d3d1a993-3a5b-41b1-95c0-9c4ea3642caa",
+   "company": "Voodoo",
+   "title": "AI Content Producer",
+   "url": "https://jobs.ashbyhq.com/voodoo/d3d1a993-3a5b-41b1-95c0-9c4ea3642caa",
+   "labels": {
+    "years_min": 1,
+    "level": "early",
+    "geo": "not_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English",
+     "French"
+    ]
+   }
+  },
+  {
+   "source": "lever",
+   "slug": "loopgames",
+   "external_id": "df686f70-4a49-4b18-bd73-fb7715ccc42b",
+   "company": "Loop Games",
+   "title": "Game Developer",
+   "url": "https://jobs.lever.co/loopgames/df686f70-4a49-4b18-bd73-fb7715ccc42b",
+   "labels": {
+    "years_min": 0,
+    "level": "early",
+    "geo": "in_turkiye",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "greenhouse",
+   "slug": "platacard",
+   "external_id": "5183985008",
+   "company": "Plata",
+   "title": "Test",
+   "url": "https://plata.careers/vacancy/details?id=5183985008&gh_jid=5183985008",
+   "labels": {
+    "years_min": 1,
+    "level": "early",
+    "geo": "not_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "lever",
+   "slug": "dreamgames",
+   "external_id": "0714caf0-4077-44f3-a1d4-8985b9baf1bc",
+   "company": "Dream Games",
+   "title": "Software Engineer (New Grad)",
+   "url": "https://jobs.lever.co/dreamgames/0714caf0-4077-44f3-a1d4-8985b9baf1bc",
+   "labels": {
+    "years_min": null,
+    "level": "early",
+    "geo": "in_turkiye",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/ollang/jobs/frontend-developer",
+   "company": "Ollang",
+   "title": "Frontend Developer",
+   "url": "https://himalayas.app/companies/ollang/jobs/frontend-developer?utm_source=api",
+   "labels": {
+    "years_min": 1,
+    "level": "early",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "workable",
+   "slug": "commercial-lending",
+   "external_id": "B319B50FF8",
+   "company": "World Business Lenders, LLC",
+   "title": "Cyber Security Analyst",
+   "url": "https://apply.workable.com/j/B319B50FF8",
+   "labels": {
+    "years_min": 0,
+    "level": "early",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "lever",
+   "slug": "getmidas",
+   "external_id": "5934d4a2-14d7-4056-a336-b470b60df581",
+   "company": "Midas",
+   "title": "New Grad - Engineering",
+   "url": "https://jobs.lever.co/getmidas/5934d4a2-14d7-4056-a336-b470b60df581",
+   "labels": {
+    "years_min": null,
+    "level": "early",
+    "geo": "in_turkiye",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "greenhouse",
+   "slug": "purestorage",
+   "external_id": "8442560",
+   "company": "Pure Storage",
+   "title": "Systems Engineer, Public Sector (Turkey)",
+   "url": "https://job-boards.greenhouse.io/purestorage/jobs/8442560",
+   "labels": {
+    "years_min": null,
+    "level": "unknown",
+    "geo": "in_turkiye",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English",
+     "Turkish"
+    ]
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/micro1/jobs/forward-deployed-engineer",
+   "company": "micro1",
+   "title": "Forward Deployed Engineer",
+   "url": "https://himalayas.app/companies/micro1/jobs/forward-deployed-engineer?utm_source=api",
+   "labels": {
+    "years_min": null,
+    "level": "unknown",
+    "geo": "not_open",
+    "work_permit": "must_already_have",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/hugging-face/jobs/open-source-machine-learning-engineer-emea-remote",
+   "company": "Hugging Face",
+   "title": "Open-Source Machine Learning Engineer - EMEA Remote",
+   "url": "https://himalayas.app/companies/hugging-face/jobs/open-source-machine-learning-engineer-emea-remote?utm_source=api",
+   "labels": {
+    "years_min": null,
+    "level": "unknown",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "ashby",
+   "slug": "npv",
+   "external_id": "bcd5fb10-f02c-4aa7-9de1-5e7101046428",
+   "company": "npv labs",
+   "title": "Catch-All: AI Labs, Startups & Deeptech",
+   "url": "https://jobs.ashbyhq.com/npv/bcd5fb10-f02c-4aa7-9de1-5e7101046428",
+   "labels": {
+    "years_min": null,
+    "level": "unknown",
+    "geo": "remote_unclear",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/commencis-commencis-teknoloji-a-s/jobs/commencis-cloud-camp-2027",
+   "company": "Commencis (Commencis Teknoloji A.Ş.)",
+   "title": "Commencis Cloud Camp 2027",
+   "url": "https://himalayas.app/companies/commencis-commencis-teknoloji-a-s/jobs/commencis-cloud-camp-2027?utm_source=api",
+   "labels": {
+    "years_min": null,
+    "level": "early",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/hivex/jobs/shopify-developer-8397197847",
+   "company": "Hivex",
+   "title": "Shopify Developer",
+   "url": "https://himalayas.app/companies/hivex/jobs/shopify-developer-8397197847?utm_source=api",
+   "labels": {
+    "years_min": 2,
+    "level": "mid",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/tripledot-studios/jobs/data-analyst",
+   "company": "Tripledot Studios",
+   "title": "Data Analyst",
+   "url": "https://himalayas.app/companies/tripledot-studios/jobs/data-analyst?utm_source=api",
+   "labels": {
+    "years_min": null,
+    "level": "unknown",
+    "geo": "remote_unclear",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/energi/jobs/smart-contract-developer",
+   "company": "Energi",
+   "title": "Smart Contract Developer",
+   "url": "https://himalayas.app/companies/energi/jobs/smart-contract-developer?utm_source=api",
+   "labels": {
+    "years_min": null,
+    "level": "unknown",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "ashby",
+   "slug": "bjakcareer",
+   "external_id": "543e1620-c9d5-453b-8103-2ddc17e93bc7",
+   "company": "Bjak",
+   "title": "DevSecOps Engineer",
+   "url": "https://jobs.ashbyhq.com/bjakcareer/543e1620-c9d5-453b-8103-2ddc17e93bc7",
+   "labels": {
+    "years_min": 3,
+    "level": "mid",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "workable",
+   "slug": "newmindai",
+   "external_id": "662E46BEC6",
+   "company": "Newmindai",
+   "title": "AI Researcher",
+   "url": "https://apply.workable.com/j/662E46BEC6",
+   "labels": {
+    "years_min": null,
+    "level": "unknown",
+    "geo": "in_turkiye",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English",
+     "Turkish"
+    ]
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/swish-analytics/jobs/soccer-data-scientist-europe",
+   "company": "Swish Analytics",
+   "title": "Soccer Data Scientist - Europe",
+   "url": "https://himalayas.app/companies/swish-analytics/jobs/soccer-data-scientist-europe?utm_source=api",
+   "labels": {
+    "years_min": 3,
+    "level": "mid",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "ashby",
+   "slug": "pragmatike",
+   "external_id": "f30e8f4c-96bb-46f1-9ee0-53bad61f0e4b",
+   "company": "Pragmatike",
+   "title": "ML Ops Engineer (EMEA Remote)",
+   "url": "https://jobs.ashbyhq.com/pragmatike/f30e8f4c-96bb-46f1-9ee0-53bad61f0e4b",
+   "labels": {
+    "years_min": 4,
+    "level": "mid",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/jobskeyconsultancy/jobs/data-scientist",
+   "company": "Jobskey Consultancy",
+   "title": "Data Scientist",
+   "url": "https://himalayas.app/companies/jobskeyconsultancy/jobs/data-scientist?utm_source=api",
+   "labels": {
+    "years_min": 3,
+    "level": "mid",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "lever",
+   "slug": "metabase",
+   "external_id": "20d0af01-5532-4c22-bf64-474f15b1df05",
+   "company": "Metabase",
+   "title": "Success Engineer (Global)",
+   "url": "https://jobs.lever.co/metabase/20d0af01-5532-4c22-bf64-474f15b1df05",
+   "labels": {
+    "years_min": 3,
+    "level": "mid",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "greenhouse",
+   "slug": "fingerprint",
+   "external_id": "6279832004",
+   "company": "Fingerprint",
+   "title": "Web SDK Engineer",
+   "url": "https://fingerprint.com/careers/jobs/apply/?gh_jid=6279832004",
+   "labels": {
+    "years_min": 3,
+    "level": "mid",
+    "geo": "remote_open",
+    "work_permit": "must_already_have",
+    "hiring": "not_stated",
+    "languages": [
+     "English"
+    ]
+   }
+  },
+  {
+   "source": "ashby",
+   "slug": "flutterflow",
+   "external_id": "a45343e4-ba41-4a6d-817c-897cc9ecfdb5",
+   "company": "FlutterFlow",
+   "title": "Software Engineer - Future Openings",
+   "url": "https://jobs.ashbyhq.com/FlutterFlow/a45343e4-ba41-4a6d-817c-897cc9ecfdb5",
+   "labels": {
+    "years_min": 3,
+    "level": "mid",
+    "geo": "not_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "greenhouse",
+   "slug": "udacity",
+   "external_id": "8535787002",
+   "company": "udacity",
+   "title": "Cloud Technical Mentor - Independent Contractor (US Canada, Europe, MENA, India & APAC Timezones)",
+   "url": "https://job-boards.greenhouse.io/udacity/jobs/8535787002",
+   "labels": {
+    "years_min": 5,
+    "level": "senior",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "contractor",
+    "languages": []
+   }
+  },
+  {
+   "source": "himalayas",
+   "slug": "turkiye",
+   "external_id": "https://himalayas.app/companies/20four7va/jobs/i-cpt-0002-java-developer-associate",
+   "company": "20four7VA",
+   "title": "I-CPT-0002 Java Developer Associate",
+   "url": "https://himalayas.app/companies/20four7va/jobs/i-cpt-0002-java-developer-associate?utm_source=api",
+   "labels": {
+    "years_min": 2,
+    "level": "mid",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "ashby",
+   "slug": "supabase",
+   "external_id": "3ab0b926-c9b5-4197-aff2-88d5bf009e13",
+   "company": "Supabase",
+   "title": "Software Engineer - Functions (Compute)",
+   "url": "https://jobs.ashbyhq.com/supabase/3ab0b926-c9b5-4197-aff2-88d5bf009e13",
+   "labels": {
+    "years_min": 5,
+    "level": "senior",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "teamtailor",
+   "slug": "jobs.wideandwise.co",
+   "external_id": "543fa64f-686e-4cf7-a152-aae9108722b0",
+   "company": "Wide and Wise",
+   "title": "Senior Analytics Consultant",
+   "url": "https://jobs.wideandwise.co/jobs/4914473-senior-analytics-consultant",
+   "labels": {
+    "years_min": 3,
+    "level": "senior",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  },
+  {
+   "source": "ashby",
+   "slug": "notabene",
+   "external_id": "2985ccb1-d866-4b27-8e94-e7bf6ae71754",
+   "company": "Notabene",
+   "title": "Staff Backend Software Engineer",
+   "url": "https://jobs.ashbyhq.com/notabene/2985ccb1-d866-4b27-8e94-e7bf6ae71754",
+   "labels": {
+    "years_min": 8,
+    "level": "senior",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "employer_of_record",
+    "languages": []
+   }
+  },
+  {
+   "source": "greenhouse",
+   "slug": "sezzle",
+   "external_id": "7725285003",
+   "company": "Sezzle",
+   "title": "Senior Database Reliability Engineer",
+   "url": "https://job-boards.greenhouse.io/sezzle/jobs/7725285003",
+   "labels": {
+    "years_min": 6,
+    "level": "senior",
+    "geo": "remote_open",
+    "work_permit": "not_stated",
+    "hiring": "not_stated",
+    "languages": []
+   }
+  }
+ ]
+}

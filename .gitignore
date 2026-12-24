@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.env
+private/
+site/
+feasibility/
+data/private/
+compose.override.yaml
+eval/postings.json

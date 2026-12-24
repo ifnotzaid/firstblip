@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: radar # local only: the port is not open to the network
+      POSTGRES_DB: radar
+    ports: ["127.0.0.1:5434:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radar"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Runs once a day while Docker is on, and catches up after the computer was off.
+  radar:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://radar:radar@db:5432/radar
+    volumes: ["./config:/app/config:ro", "./site:/app/site", "./private:/app/private"]
+
+volumes:
+  db:
