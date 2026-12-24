@@ -1,4 +1,6 @@
-# Job radar Türkiye
+# Firstblip
+
+A daily radar for beginner tech jobs in Türkiye. The code and the command are called `job-radar`.
 
 Every day, this project collects open software, data and AI jobs in Türkiye, plus remote jobs that accept people
 living there. It works out what each job asks for and builds a page that shows the market for beginners.

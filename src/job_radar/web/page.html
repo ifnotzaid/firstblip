@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Junior tech jobs in Türkiye</title>
+<title>Firstblip: junior tech jobs in Türkiye</title>
 <meta name="description" content="Every open software, data and AI job we can read that is open to people in Türkiye, sorted by the experience it asks for.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23e4002b' d='M0 0h8v8H0z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%238a8a8a' d='M0 0h7v7H0zM0 9h7v7H0zM9 9h7v7H9z'/%3E%3Cpath fill='%23e4002b' d='M9 0h7v7H9z'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Archivo;src:url(archivo-latin-ext.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:Archivo;src:url(archivo-latin.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
@@ -15,6 +15,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,
 .band{max-width:1320px;margin:auto;padding:0 max(4vw,16px)}
 header{border-top:14px solid var(--red)}
 .top{display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-weight:600}
+.top{align-items:baseline;padding-top:22px}
+.logo{font-size:30px;line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.03em}
+.logo i{position:relative;font-style:normal;margin:0 .03em}
+.logo i::before{content:"";position:absolute;left:50%;top:-.13em;width:.27em;height:.27em;margin-left:-.145em;background:var(--red)}
 h1,h2,.num{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05}
 h1{font-size:clamp(32px,5.2vw,64px);max-width:22ch;margin:clamp(28px,5vw,64px) 0 16px;text-wrap:balance}
 h2{font-size:clamp(26px,3vw,38px);margin:0 0 8px}
@@ -79,7 +83,7 @@ dt{font-weight:700}dd{margin:0;max-width:62ch}
 </head>
 <body>
 <header class="band">
-  <div class="top"><span>Job radar Türkiye</span><span>{{ updated }}</span></div>
+  <div class="top"><span class="logo" role="img" aria-label="Firstblip">Firstbl<i>ı</i>p</span><span>{{ updated }}</span></div>
   <h1>Only {{ levels.early }} of {{ jobs|length }} open tech jobs say they take beginners</h1>
   <p>Software, data and AI jobs in Türkiye, plus remote jobs that may accept people living here. Each square is one job, sorted by the experience it asks for.</p>
   <fieldset class="pick" id="place"><legend>Show</legend>
